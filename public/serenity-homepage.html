@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenity Homepage</title>
+  <meta name="description" content="The New Face of Chaplaincy — training, organizational care, and 24-hour support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-sm: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.55rem, 1.2rem + 1.2vw, 2.25rem);
+      --text-2xl: clamp(2.5rem, 1.3rem + 3vw, 4.4rem);
+      --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem; --space-20:5rem;
+      --bg:#f6f4ef; --surface:#fbfaf7; --surface-2:#f0ece5; --text:#22201b; --muted:#67645d; --line:#d8d2c8; --primary:#3558b8; --primary-2:#7f94d6; --accent:#ebe7ff;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(32,28,20,.08);
+      --font-body:'Instrument Sans', sans-serif;
+      --font-display:'Newsreader', serif;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6}
+    a{text-decoration:none;color:inherit} img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 2rem)); margin:0 auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.88);backdrop-filter: blur(12px);border-bottom:1px solid rgba(53,88,184,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .nav img{height:56px;width:auto}
+    .nav-links{display:flex;gap:1.25rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
+    .nav-links a:hover{color:var(--primary)}
+    .hero-wrap{padding:1.5rem 0 2.5rem}
+    .hero-media{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);min-height:560px;background:#ddd}
+    .hero-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(120deg, rgba(20,22,28,.18) 0%, rgba(20,22,28,.05) 32%, rgba(246,244,239,.94) 68%, rgba(246,244,239,.98) 100%)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
+    .hero-left{display:flex;align-items:flex-end;padding:2rem}
+    .hero-card{max-width:420px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:1rem 1.1rem;border-radius:20px;backdrop-filter: blur(10px);color:white}
+    .hero-right{display:flex;align-items:center;justify-content:flex-end;padding:2rem}
+    .intro-panel{max-width:530px;background:rgba(251,250,247,.93);padding:2rem;border-radius:28px;box-shadow:var(--shadow)}
+    .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--primary);font-weight:700}
+    h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:.98;margin:.5rem 0 1rem}
+    .lede{font-size:var(--text-lg);color:#3b3934;max-width:28ch}
+    .button-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+    .btn{padding:.9rem 1.15rem;border-radius:999px;font-weight:600;border:1px solid transparent;font-size:var(--text-sm)}
+    .btn.primary{background:var(--primary);color:white}
+    .btn.secondary{background:transparent;border-color:rgba(53,88,184,.22);color:var(--primary)}
+    section{padding:clamp(3rem, 6vw, 6rem) 0}
+    .section-head{max-width:720px;margin-bottom:2rem}
+    h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;margin:.3rem 0 .8rem}
+    .sub{color:var(--muted)}
+    .audience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .card{background:var(--surface);padding:1.4rem;border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(53,88,184,.08)}
+    .card h3{margin:.4rem 0 .6rem;font-size:1.15rem}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .feature{background:linear-gradient(180deg,var(--surface),#fff);padding:1.5rem;border-radius:24px;border:1px solid var(--line)}
+    .quote-band{background:linear-gradient(135deg,#405ebc 0%, #7287cd 100%);color:white;border-radius:28px;padding:2rem}
+    .support-band{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:stretch}
+    .support-card{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}
+    .phone{font-family:var(--font-display);font-size:2rem;line-height:1;margin:.8rem 0;color:var(--primary)}
+    footer{padding:2rem 0 3rem;color:var(--muted)}
+    .floating-video{position:fixed;right:18px;bottom:18px;width:min(340px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
+    .floating-video .top{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+    .floating-video h4{margin:0;font-size:1rem}
+    .floating-video p{margin:.2rem 0 0;color:var(--muted);font-size:.86rem}
+    .floating-video .body{aspect-ratio:16/9;background:linear-gradient(135deg,#dfe5f8,#f8f4ee);display:flex;align-items:center;justify-content:center;padding:1.25rem;text-align:center;color:#27396f;font-weight:600}
+    .floating-video .actions{display:flex;gap:.5rem;padding:.85rem 1rem;flex-wrap:wrap}
+    .mini{font-size:.8rem;padding:.6rem .8rem;border-radius:999px;background:var(--accent);color:#32488d}
+    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-right{align-items:flex-end}.hero-left{min-height:220px}.hero-media{min-height:760px}.nav-links{display:none}}
+    @media (max-width: 640px){.intro-panel{padding:1.35rem}.hero-wrap{padding-top:.75rem}.floating-video{width:220px}.floating-video .body{aspect-ratio:auto;min-height:110px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" aria-label="Serenity home"><img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/Logo-Blue.png" alt="Serenity Enterprises logo" width="180" height="86"></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#training">Training</a>
+        <a href="#organizations">Organizations</a>
+        <a href="#support">24-Hour Support</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero-wrap">
+      <section class="hero-media" aria-label="Hero">
+        <img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/h1-slide3.jpg" alt="Serenity hero team image" width="1600" height="900">
+        <div class="hero-overlay"></div>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-card">
+              <strong>Inviting, modern, and mission-forward.</strong>
+              <div>Same familiar imagery, reintroduced with more warmth, clarity, and trust.</div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="intro-panel">
+              <div class="eyebrow">Serenity Enterprises CDC</div>
+              <h1>The New Face of Chaplaincy</h1>
+              <p class="lede">Training tomorrow’s chaplains. Supporting organizations under pressure. Providing 24-hour compassionate care when people need someone to listen.</p>
+              <div class="button-row">
+                <a class="btn primary" href="#training">Apply for Chaplain Training</a>
+                <a class="btn secondary" href="#organizations">Support for Your Organization</a>
+                <a class="btn secondary" href="#support">Call 24-Hour Support</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Three clear paths</div>
+          <h2>A homepage organized around the people Serenity serves</h2>
+          <p class="sub">The current site already speaks to chaplain formation, workforce care, and round-the-clock support. This version simply makes each path easier to recognize and follow.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="card" id="training">
+            <div class="eyebrow">Path one</div>
+            <h3>Chaplain training candidates</h3>
+            <p>Prepare for meaningful chaplaincy through experiential learning, mentorship, approved placements, and curriculum designed for professional formation.</p>
+          </article>
+          <article class="card" id="organizations">
+            <div class="eyebrow">Path two</div>
+            <h3>Organizations we serve</h3>
+            <p>Support your workforce with trained chaplains who offer compassionate listening, crisis response, inclusion-minded care, and support across corporate, healthcare, hospice, and first responder settings.</p>
+          </article>
+          <article class="card" id="support">
+            <div class="eyebrow">Path three</div>
+            <h3>24-Hour support</h3>
+            <p>Speak with someone who will listen with care and compassion, whether the burden is personal, relational, workplace-related, or urgent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container split">
+        <div class="feature">
+          <div class="eyebrow">Training center</div>
+          <h2>You have a calling. Let Serenity help turn it into a career.</h2>
+          <p>Serenity trains the next generation of chaplains with the skills and insight to foster supportive care in any setting. Board certification curriculum, online experiential learning, and approved clinical placements remain front and center.</p>
+        </div>
+        <div class="feature">
+          <div class="eyebrow">Organizational care</div>
+          <h2>Support people in the moments work and life become heavy.</h2>
+          <p>Serenity partners with employers, healthcare teams, hospice organizations, and first responder leadership to reduce stress, address crisis early, and create a culture of compassionate support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container quote-band">
+        <div class="eyebrow" style="color:#e5e9ff">Floating video idea</div>
+        <h2 style="margin-top:.4rem">“Can I ask you a question? What is a chaplain?”</h2>
+        <p>This redesigned homepage reserves a clear spot for your future floating video so visitors encounter the question right away, then hear a fuller and more human explanation of what professional chaplains really do.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container support-band">
+        <div class="support-card">
+          <div class="eyebrow">Why Serenity</div>
+          <h2>Compassionate, inclusive, professionally grounded care</h2>
+          <p>Serenity’s current site emphasizes CPE formation, faculty mentorship, online learning, workplace support, and around-the-clock listening care. This refreshed presentation keeps those strengths while making the homepage feel more inviting and easier to act on.</p>
+        </div>
+        <div class="support-card">
+          <div class="eyebrow">24-Hour helpline</div>
+          <div class="phone">(800) 501-4250</div>
+          <p>Live support and connection 24/7 for workplace, relationship, and personal concerns.</p>
+          <div class="button-row">
+            <a class="btn primary" href="tel:+18005014250">Call now</a>
+            <a class="btn secondary" href="tel:+16303267466">Main office</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="floating-video" aria-label="Floating video placeholder">
+    <div class="top">
+      <div>
+        <h4>What is a chaplain?</h4>
+        <p>Floating video placeholder</p>
+      </div>
+      <div style="color:#8d8a84;font-size:.9rem">Muted autoplay</div>
+    </div>
+    <div class="body">Drop your final MP4 or embed here when the video is ready.</div>
+    <div class="actions">
+      <span class="mini">Bottom-right corner</span>
+      <span class="mini">Starts on page load</span>
+      <span class="mini">Sound on click</span>
+    </div>
+  </aside>
+</body>
+</html>
