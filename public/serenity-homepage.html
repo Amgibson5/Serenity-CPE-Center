@@ -26,10 +26,11 @@
     a{text-decoration:none;color:inherit} img{max-width:100%;display:block}
     .container{width:min(1180px, calc(100% - 2rem)); margin:0 auto}
     header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.88);backdrop-filter: blur(12px);border-bottom:1px solid rgba(53,88,184,.08)}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
-    .nav img{height:56px;width:auto}
-    .nav-links{display:flex;gap:1.25rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+    .nav img{height:92px;width:auto}
+    .nav-links{display:flex;gap:1.15rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
     .nav-links a:hover{color:var(--primary)}
+    .nav-toggle{display:none;border:1px solid rgba(53,88,184,.22);background:var(--surface);color:var(--primary);border-radius:999px;padding:.55rem .9rem;font:inherit;font-weight:600;cursor:pointer}
     .hero-wrap{padding:1.5rem 0 2.5rem}
     .hero-media{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:#ddd;padding:0;min-height:620px;height:min(720px, calc(100vh - 118px))}
     .hero-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
@@ -62,7 +63,11 @@
     .support-band{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:stretch}
     .support-card{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}
     .phone{font-family:var(--font-display);font-size:2rem;line-height:1;margin:.8rem 0;color:var(--primary)}
-    footer{padding:2rem 0 3rem;color:var(--muted)}
+    .site-footer{background:#000;padding:1.6rem 0 2.2rem;margin-top:1rem}
+    .site-footer .container{padding-right:250px}
+    .site-footer img{width:min(560px,100%);height:auto;margin:0 auto}
+    html.floating-video-dismissed .site-footer{padding-bottom:2rem}
+    html.floating-video-dismissed .site-footer .container{padding-right:0}
     .floating-video{position:fixed;right:18px;bottom:18px;width:min(220px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
     .floating-video[hidden]{display:none}
     .floating-video .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
@@ -76,20 +81,21 @@
     .mini{font-size:.75rem;padding:.45rem .7rem;border-radius:999px;background:rgba(235,231,255,.94);color:#32488d;border:0;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,20,.16)}
     .mini:hover,.mini:focus-visible{background:#ddd8ff;outline:none}
     .mini[aria-pressed="true"]{background:var(--primary);color:#fff}
-    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-media{height:auto;min-height:0}.hero-grid{height:auto;min-height:0;margin-top:-4.5rem}.hero-media > img{position:relative;inset:auto;height:min(42vh, 320px);object-position:center 28%}.hero-overlay{background:linear-gradient(180deg, rgba(20,22,28,.04) 0%, rgba(246,244,239,.12) 46%, rgba(246,244,239,.9) 100%)}.hero-right{align-items:stretch;padding:1rem 1.15rem 1.25rem}.hero-left{min-height:0;padding:0 1.15rem}.nav-links{display:none}}
-    @media (max-width: 640px){.intro-panel{padding:1.25rem}.hero-wrap{padding-top:.75rem}.hero-media > img{height:min(38vh, 250px)}.intro-panel .button-row{padding-right:9.25rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25}html.floating-video-dismissed .intro-panel .button-row{padding-right:0}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:none;text-align:left}.floating-video{right:12px;bottom:12px;width:min(148px, calc(100vw - 1.5rem));border-radius:18px}.floating-video .top{padding:.5rem .55rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.floating-video .close{width:26px;height:26px}.mini{font-size:.7rem;padding:.4rem .55rem}}
+    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-media{height:auto;min-height:0}.hero-grid{height:auto;min-height:0;margin-top:-4.5rem}.hero-media > img{position:relative;inset:auto;height:min(42vh, 320px);object-position:center 28%}.hero-overlay{background:linear-gradient(180deg, rgba(20,22,28,.04) 0%, rgba(246,244,239,.12) 46%, rgba(246,244,239,.9) 100%)}.hero-right{align-items:stretch;padding:1rem 1.15rem 1.25rem}.hero-left{min-height:0;padding:0 1.15rem}.nav{flex-wrap:wrap}.nav-toggle{display:inline-flex}.nav-links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:.85rem;padding:.35rem 0 .7rem}.nav-links.is-open{display:flex}}
+    @media (max-width: 640px){.nav img{height:76px}.intro-panel{padding:1.25rem}.hero-wrap{padding-top:.75rem}.hero-media > img{height:min(38vh, 250px)}.intro-panel .button-row{padding-right:9.25rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25}html.floating-video-dismissed .intro-panel .button-row{padding-right:0}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:none;text-align:left}.floating-video{right:12px;bottom:12px;width:min(148px, calc(100vw - 1.5rem));border-radius:18px}.floating-video .top{padding:.5rem .55rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.floating-video .close{width:26px;height:26px}.mini{font-size:.7rem;padding:.4rem .55rem}.site-footer{padding-bottom:18rem}.site-footer .container{padding-right:0}}
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="#top" aria-label="Serenity home"><img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/Logo-Blue.png" alt="Serenity Enterprises logo" width="180" height="86"></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#training">Training</a>
-        <a href="#organizations">Organizations</a>
-        <a href="#support">24-Hour Support</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+      <a href="/" aria-label="Serenity home"><img src="serenity-logo.png" alt="Serenity CPE Center for Experiential Learning" width="494" height="522"></a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="https://serenityenterprisescdc.com/about-us/">About Us</a>
+        <a href="https://serenityenterprisescdc.com/corporate-employee-resource1/">Corporations</a>
+        <a href="https://serenityenterprisescdc.com/never-alone-live-2/">Never Alone Live</a>
+        <a href="https://serenityenterprisescdc.com/contacts/">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -112,9 +118,9 @@
               <h1>The New Face of Chaplaincy</h1>
               <p class="lede">Training tomorrow’s chaplains. Supporting organizations under pressure. Providing 24-hour compassionate care when people need someone to listen.</p>
               <div class="button-row">
-                <a class="btn primary" href="#training">Apply for Chaplain Training</a>
-                <a class="btn secondary" href="#organizations">Support for Your Organization</a>
-                <a class="btn secondary" href="#support">Call 24-Hour Support</a>
+                <a class="btn primary" href="https://serenityenterprisescdc.com/serenity/">Apply for Chaplain Training</a>
+                <a class="btn secondary" href="https://secdc.transpac-systems.com/corporate-employee-resource/">Support for Your Organization</a>
+                <a class="btn secondary" href="tel:+18005014250">Call 24-Hour Support</a>
               </div>
             </div>
           </div>
@@ -192,6 +198,12 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <img src="accpe-logo.png" alt="ACCPE, Accrediting Commission for Chaplain and Pastoral Education" width="2253" height="966">
+    </div>
+  </footer>
+
   <aside class="floating-video" id="floating-video" aria-label="What is a chaplain video">
     <div class="top">
       <div>
@@ -218,6 +230,17 @@
     </div>
   </aside>
   <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.getElementById("primary-navigation");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = !nav.classList.contains("is-open");
+          nav.classList.toggle("is-open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
     (function () {
       var widget = document.getElementById("floating-video");
       var player = document.getElementById("floating-video-player");
