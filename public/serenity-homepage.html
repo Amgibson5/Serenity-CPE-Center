@@ -31,12 +31,12 @@
     .nav-links{display:flex;gap:1.25rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
     .nav-links a:hover{color:var(--primary)}
     .hero-wrap{padding:1.5rem 0 2.5rem}
-    .hero-media{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);min-height:560px;background:#ddd}
-    .hero-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .hero-overlay{position:absolute;inset:0;background:linear-gradient(120deg, rgba(20,22,28,.18) 0%, rgba(20,22,28,.05) 32%, rgba(246,244,239,.94) 68%, rgba(246,244,239,.98) 100%)}
-    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
+    .hero-media{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface);padding:0}
+    .hero-media > img{display:block;width:100%;height:auto}
+    .hero-overlay{display:none}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr}
     .hero-left{display:flex;align-items:flex-end;padding:2rem}
-    .hero-card{max-width:420px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:1rem 1.1rem;border-radius:20px;backdrop-filter: blur(10px);color:white}
+    .hero-card{max-width:420px;background:var(--surface-2);border:1px solid var(--line);padding:1rem 1.1rem;border-radius:20px;color:var(--text)}
     .hero-right{display:flex;align-items:center;justify-content:flex-end;padding:2rem}
     .intro-panel{max-width:530px;background:rgba(251,250,247,.93);padding:2rem;border-radius:28px;box-shadow:var(--shadow)}
     .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--primary);font-weight:700}
@@ -73,7 +73,7 @@
     .mini{font-size:.75rem;padding:.45rem .7rem;border-radius:999px;background:rgba(235,231,255,.94);color:#32488d;border:0;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,20,.16)}
     .mini:hover,.mini:focus-visible{background:#ddd8ff;outline:none}
     .mini[aria-pressed="true"]{background:var(--primary);color:#fff}
-    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-right{align-items:flex-end}.hero-left{min-height:220px}.hero-media{min-height:760px}.nav-links{display:none}}
+    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-right{align-items:stretch}.hero-left{min-height:0;padding-bottom:0}.hero-media{min-height:0}.nav-links{display:none}}
     @media (max-width: 640px){.intro-panel{padding:1.35rem}.hero-wrap{padding-top:.75rem}.intro-panel .button-row{padding-right:9.25rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25}html.floating-video-dismissed .intro-panel .button-row{padding-right:0}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:none;text-align:left}.floating-video{right:12px;bottom:12px;width:min(148px, calc(100vw - 1.5rem));border-radius:18px}.floating-video .top{padding:.5rem .55rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.floating-video .close{width:26px;height:26px}.mini{font-size:.7rem;padding:.4rem .55rem}}
   </style>
 </head>
@@ -94,7 +94,7 @@
   <main id="top">
     <div class="container hero-wrap">
       <section class="hero-media" aria-label="Hero">
-        <img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/h1-slide3.jpg" alt="Serenity hero team image" width="1600" height="900">
+        <img src="hero-shot.jpg" alt="Three colleagues smiling together around a laptop" width="2120" height="736">
         <div class="hero-overlay"></div>
         <div class="hero-grid">
           <div class="hero-left">
