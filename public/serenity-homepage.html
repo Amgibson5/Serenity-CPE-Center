@@ -49,7 +49,7 @@
     .btn.primary{background:var(--primary);color:white}
     .btn.secondary{background:transparent;border-color:rgba(53,88,184,.22);color:var(--primary)}
     section{padding:clamp(3rem, 6vw, 6rem) 0}
-    main > section > .container{padding-right:250px}
+    main > section > .container{padding-right:330px}
     html.floating-video-dismissed main > section > .container{padding-right:0}
     .section-head{max-width:720px;margin-bottom:2rem}
     h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;margin:.3rem 0 .8rem}
@@ -64,28 +64,31 @@
     .phone{font-family:var(--font-display);font-size:2rem;line-height:1;margin:.8rem 0;color:var(--primary)}
     .disclaimer{margin:.85rem 0 0;font-size:.68rem;line-height:1.4;color:var(--muted)}
     .site-footer{background:var(--surface-2);padding:1.5rem 0 2.2rem;margin-top:1rem;border-top:1px solid var(--line)}
-    .site-footer .container{padding-right:250px}
+    .site-footer .container{padding-right:330px}
     .footer-accreditation{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;max-width:560px}
     .accreditation-note{margin:0;font-size:.78rem;line-height:1.3;color:var(--muted)}
     .site-footer img{width:min(560px,100%);height:auto;margin:0}
     html.floating-video-dismissed .site-footer{padding-bottom:2rem}
     html.floating-video-dismissed .site-footer .container{padding-right:0}
-    .floating-video{position:fixed;right:18px;bottom:18px;width:min(220px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
-    .floating-video[hidden]{display:none}
-    .floating-video .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
-    .floating-video h4{margin:0;font-size:.95rem;line-height:1.2}
-    .floating-video p{margin:.1rem 0 0;color:var(--muted);font-size:.75rem}
-    .floating-video .close{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer}
-    .floating-video .close:hover,.floating-video .close:focus-visible{background:var(--accent);color:var(--primary);outline:none}
-    .floating-video .stage{position:relative}
-    .floating-video video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1c1b18}
-    .floating-video .actions{position:absolute;left:.55rem;right:.55rem;bottom:.55rem;display:flex}
-    .mini{font-size:.75rem;padding:.45rem .7rem;border-radius:999px;background:rgba(235,231,255,.94);color:#32488d;border:0;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,20,.16)}
-    .mini:hover,.mini:focus-visible{background:#ddd8ff;outline:none}
-    .mini[aria-pressed="true"]{background:var(--primary);color:#fff}
+    .floating-video{position:fixed;right:18px;bottom:18px;width:min(300px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.97);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
+    .floating-video.is-hidden{display:none}
+    .floating-video .top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding:.85rem .95rem .7rem}
+    .floating-video h4{margin:0;font-size:.98rem;font-family:var(--font-display);line-height:1.25}
+    .floating-video p{margin:.15rem 0 0;color:var(--muted);font-size:.8rem}
+    .fv-close{border:0;background:transparent;color:#8d8a84;font-size:.95rem;line-height:1;padding:.25rem .35rem;cursor:pointer;border-radius:999px}
+    .fv-close:hover{background:var(--surface-2);color:var(--text)}
+    .fv-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .floating-video .frame{position:relative;aspect-ratio:3/4;background:#12100e}
+    .floating-video .frame.is-square{aspect-ratio:1/1}
+    .floating-video .frame img,.floating-video .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .fv-play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.4) 100%)}
+    .fv-play:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+    .fv-play span{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .18s ease}
+    .fv-play:hover span{transform:scale(1.06)}
+    .fv-play svg{width:19px;height:19px;fill:var(--primary);margin-left:3px}
     @media (max-width: 1100px){.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-media > img{border-radius:24px}.intro-panel{max-width:420px}.nav{flex-wrap:wrap}.nav-toggle{display:inline-flex}.nav-links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:.85rem;padding:.35rem 0 .7rem}.nav-links.is-open{display:flex}}
-    @media (max-width: 1100px){main > section > .container{padding-right:0}.card,.feature,.support-card{padding-right:15.5rem}html.floating-video-dismissed .card,html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.4rem}html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.5rem}}
-    @media (max-width: 640px){.nav img{height:76px}.intro-panel{padding:1.1rem 1.1rem 1.15rem}.hero-wrap{padding-top:.75rem}.intro-panel .button-row{padding-right:10.75rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25}html.floating-video-dismissed .intro-panel .button-row{padding-right:0}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:none;text-align:left}.floating-video{right:12px;bottom:12px;width:min(148px, calc(100vw - 1.5rem));border-radius:18px}.floating-video .top{padding:.5rem .55rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.floating-video .close{width:26px;height:26px}.mini{font-size:.7rem;padding:.4rem .55rem}.site-footer{padding-bottom:18rem}.site-footer .container{padding-right:0}.card{padding-right:1.4rem}.feature,.support-card{padding-right:1.5rem}}
+    @media (max-width: 1100px){main > section > .container{padding-right:0}.card,.feature,.support-card{padding-right:20.5rem}html.floating-video-dismissed .card,html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.4rem}html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.5rem}}
+    @media (max-width: 640px){.nav img{height:76px}.intro-panel{padding:.85rem .95rem .9rem}.intro-panel h1{font-size:1.55rem;margin:.15rem 0 .3rem}.lede{font-size:.95rem}.intro-panel .button-row{margin-top:.55rem;gap:.35rem}.hero-wrap{padding-top:.75rem;padding-bottom:16rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25;padding:.52rem .75rem}html.floating-video-dismissed .hero-wrap{padding-bottom:2.5rem}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:100%;text-align:center}.floating-video{right:12px;bottom:12px;width:140px;border-radius:18px}.fv-play span{width:40px;height:40px}.floating-video .top{padding:.45rem .5rem .4rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.site-footer{padding-bottom:18rem}.site-footer .container{padding-right:0}.card{padding-right:1.4rem}.feature,.support-card{padding-right:1.5rem}}
   </style>
 </head>
 <body>
@@ -194,29 +197,25 @@
     </div>
   </footer>
 
-  <aside class="floating-video" id="floating-video" aria-label="What is a chaplain video">
+  <aside class="floating-video" id="fvCard" aria-label="A short invitation to our chaplain training">
     <div class="top">
       <div>
-        <h4 id="floating-video-title">What is a chaplain?</h4>
-        <p id="floating-video-status">Muted · tap for sound</p>
+        <h4>What is a chaplain?</h4>
+        <p>Hear it in her own words</p>
       </div>
-      <button class="close" type="button" id="floating-video-close" aria-label="Dismiss video">×</button>
+      <button class="fv-close" id="fvClose" type="button" aria-label="Close video">&#10005;</button>
     </div>
-    <div class="stage">
-      <video
-        id="floating-video-player"
-        src="what-is-a-chaplain.mp4"
-        poster="what-is-a-chaplain-poster.jpg"
-        muted
-        autoplay
-        loop
-        playsinline
-        preload="auto"
-        aria-labelledby="floating-video-title"
-      ></video>
-      <div class="actions">
-        <button class="mini" type="button" id="floating-video-sound" aria-pressed="false">Turn sound on</button>
-      </div>
+    <div class="frame" id="fvFrame">
+      <img id="fvPoster" src="./assets/chaplain-invitation-poster.jpg"
+           alt="Chaplain speaking in a hospital corridor">
+      <video id="fvVideo" playsinline preload="none" controls controlslist="nodownload"
+             disablepictureinpicture style="display:none"
+             poster="./assets/chaplain-invitation-poster.jpg">
+        Your browser does not support video.
+      </video>
+      <button class="fv-play" id="fvPlay" type="button" aria-label="Play the video, with sound">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
     </div>
   </aside>
   <script>
@@ -232,37 +231,47 @@
       }
     })();
     (function () {
-      var widget = document.getElementById("floating-video");
-      var player = document.getElementById("floating-video-player");
-      var soundBtn = document.getElementById("floating-video-sound");
-      var closeBtn = document.getElementById("floating-video-close");
-      var status = document.getElementById("floating-video-status");
-      if (!widget || !player || !soundBtn || !closeBtn) return;
+      var card = document.getElementById("fvCard"),
+          frame = document.getElementById("fvFrame"),
+          video = document.getElementById("fvVideo"),
+          poster = document.getElementById("fvPoster"),
+          play = document.getElementById("fvPlay"),
+          close = document.getElementById("fvClose");
+      if (!card || !frame || !video || !poster || !play || !close) return;
 
-      player.muted = true;
-      player.defaultMuted = true;
-      var playAttempt = player.play();
-      if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.catch(function () {});
-      }
-
-      soundBtn.addEventListener("click", function () {
-        var enableSound = player.muted;
-        player.muted = !enableSound;
-        soundBtn.setAttribute("aria-pressed", enableSound ? "true" : "false");
-        soundBtn.textContent = enableSound ? "Mute sound" : "Turn sound on";
-        if (status) status.textContent = enableSound ? "Sound on" : "Muted · tap for sound";
-        if (player.paused) {
-          var resume = player.play();
-          if (resume && typeof resume.catch === "function") resume.catch(function () {});
+      try {
+        if (localStorage.getItem("fvDismissed") === "1") {
+          card.classList.add("is-hidden");
+          document.documentElement.classList.add("floating-video-dismissed");
         }
+      } catch (e) {}
+
+      function wide() { return window.innerWidth >= 1024; }
+
+      function shape() {
+        if (!video.src) frame.classList.toggle("is-square", wide());
+      }
+      shape();
+      window.addEventListener("resize", shape);
+
+      play.addEventListener("click", function () {
+        if (!video.src) {
+          video.src = wide()
+            ? "./assets/chaplain-invitation-square.mp4"
+            : "./assets/chaplain-invitation.mp4";
+        }
+        poster.style.display = "none";
+        play.style.display = "none";
+        video.style.display = "block";
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
       });
 
-      closeBtn.addEventListener("click", function () {
-        player.pause();
-        player.muted = true;
-        widget.hidden = true;
+      close.addEventListener("click", function () {
+        card.classList.add("is-hidden");
         document.documentElement.classList.add("floating-video-dismissed");
+        try { localStorage.setItem("fvDismissed", "1"); } catch (e) {}
+        video.pause();
       });
     })();
   </script>
