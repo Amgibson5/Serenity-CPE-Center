@@ -60,15 +60,21 @@
     .support-card{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}
     .phone{font-family:var(--font-display);font-size:2rem;line-height:1;margin:.8rem 0;color:var(--primary)}
     footer{padding:2rem 0 3rem;color:var(--muted)}
-    .floating-video{position:fixed;right:18px;bottom:18px;width:min(340px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
-    .floating-video .top{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
-    .floating-video h4{margin:0;font-size:1rem}
-    .floating-video p{margin:.2rem 0 0;color:var(--muted);font-size:.86rem}
-    .floating-video .body{aspect-ratio:16/9;background:linear-gradient(135deg,#dfe5f8,#f8f4ee);display:flex;align-items:center;justify-content:center;padding:1.25rem;text-align:center;color:#27396f;font-weight:600}
-    .floating-video .actions{display:flex;gap:.5rem;padding:.85rem 1rem;flex-wrap:wrap}
-    .mini{font-size:.8rem;padding:.6rem .8rem;border-radius:999px;background:var(--accent);color:#32488d}
+    .floating-video{position:fixed;right:18px;bottom:18px;width:min(220px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
+    .floating-video[hidden]{display:none}
+    .floating-video .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+    .floating-video h4{margin:0;font-size:.95rem;line-height:1.2}
+    .floating-video p{margin:.1rem 0 0;color:var(--muted);font-size:.75rem}
+    .floating-video .close{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer}
+    .floating-video .close:hover,.floating-video .close:focus-visible{background:var(--accent);color:var(--primary);outline:none}
+    .floating-video .stage{position:relative}
+    .floating-video video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1c1b18}
+    .floating-video .actions{position:absolute;left:.55rem;right:.55rem;bottom:.55rem;display:flex}
+    .mini{font-size:.75rem;padding:.45rem .7rem;border-radius:999px;background:rgba(235,231,255,.94);color:#32488d;border:0;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(20,20,20,.16)}
+    .mini:hover,.mini:focus-visible{background:#ddd8ff;outline:none}
+    .mini[aria-pressed="true"]{background:var(--primary);color:#fff}
     @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-right{align-items:flex-end}.hero-left{min-height:220px}.hero-media{min-height:760px}.nav-links{display:none}}
-    @media (max-width: 640px){.intro-panel{padding:1.35rem}.hero-wrap{padding-top:.75rem}.floating-video{width:220px}.floating-video .body{aspect-ratio:auto;min-height:110px}}
+    @media (max-width: 640px){.intro-panel{padding:1.35rem}.hero-wrap{padding-top:.75rem}.intro-panel .button-row{padding-right:9.25rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25}html.floating-video-dismissed .intro-panel .button-row{padding-right:0}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:none;text-align:left}.floating-video{right:12px;bottom:12px;width:min(148px, calc(100vw - 1.5rem));border-radius:18px}.floating-video .top{padding:.5rem .55rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.floating-video .close{width:26px;height:26px}.mini{font-size:.7rem;padding:.4rem .55rem}}
   </style>
 </head>
 <body>
@@ -159,7 +165,7 @@
       <div class="container quote-band">
         <div class="eyebrow" style="color:#e5e9ff">Floating video idea</div>
         <h2 style="margin-top:.4rem">“Can I ask you a question? What is a chaplain?”</h2>
-        <p>This redesigned homepage reserves a clear spot for your future floating video so visitors encounter the question right away, then hear a fuller and more human explanation of what professional chaplains really do.</p>
+        <p>The floating video in the corner lets visitors meet this question right away, then hear a fuller and more human explanation of what professional chaplains really do.</p>
       </div>
     </section>
 
@@ -183,20 +189,66 @@
     </section>
   </main>
 
-  <aside class="floating-video" aria-label="Floating video placeholder">
+  <aside class="floating-video" id="floating-video" aria-label="What is a chaplain video">
     <div class="top">
       <div>
-        <h4>What is a chaplain?</h4>
-        <p>Floating video placeholder</p>
+        <h4 id="floating-video-title">What is a chaplain?</h4>
+        <p id="floating-video-status">Muted · tap for sound</p>
       </div>
-      <div style="color:#8d8a84;font-size:.9rem">Muted autoplay</div>
+      <button class="close" type="button" id="floating-video-close" aria-label="Dismiss video">×</button>
     </div>
-    <div class="body">Drop your final MP4 or embed here when the video is ready.</div>
-    <div class="actions">
-      <span class="mini">Bottom-right corner</span>
-      <span class="mini">Starts on page load</span>
-      <span class="mini">Sound on click</span>
+    <div class="stage">
+      <video
+        id="floating-video-player"
+        src="what-is-a-chaplain.mp4"
+        poster="what-is-a-chaplain-poster.jpg"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="auto"
+        aria-labelledby="floating-video-title"
+      ></video>
+      <div class="actions">
+        <button class="mini" type="button" id="floating-video-sound" aria-pressed="false">Turn sound on</button>
+      </div>
     </div>
   </aside>
+  <script>
+    (function () {
+      var widget = document.getElementById("floating-video");
+      var player = document.getElementById("floating-video-player");
+      var soundBtn = document.getElementById("floating-video-sound");
+      var closeBtn = document.getElementById("floating-video-close");
+      var status = document.getElementById("floating-video-status");
+      if (!widget || !player || !soundBtn || !closeBtn) return;
+
+      player.muted = true;
+      player.defaultMuted = true;
+      var playAttempt = player.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(function () {});
+      }
+
+      soundBtn.addEventListener("click", function () {
+        var enableSound = player.muted;
+        player.muted = !enableSound;
+        soundBtn.setAttribute("aria-pressed", enableSound ? "true" : "false");
+        soundBtn.textContent = enableSound ? "Mute sound" : "Turn sound on";
+        if (status) status.textContent = enableSound ? "Sound on" : "Muted · tap for sound";
+        if (player.paused) {
+          var resume = player.play();
+          if (resume && typeof resume.catch === "function") resume.catch(function () {});
+        }
+      });
+
+      closeBtn.addEventListener("click", function () {
+        player.pause();
+        player.muted = true;
+        widget.hidden = true;
+        document.documentElement.classList.add("floating-video-dismissed");
+      });
+    })();
+  </script>
 </body>
 </html>
