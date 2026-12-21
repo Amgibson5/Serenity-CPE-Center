@@ -26,27 +26,31 @@
     a{text-decoration:none;color:inherit} img{max-width:100%;display:block}
     .container{width:min(1180px, calc(100% - 2rem)); margin:0 auto}
     header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.88);backdrop-filter: blur(12px);border-bottom:1px solid rgba(53,88,184,.08)}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
-    .nav img{height:56px;width:auto}
-    .nav-links{display:flex;gap:1.25rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+    .nav img{height:92px;width:auto}
+    .nav-links{display:flex;gap:1.15rem;align-items:center;font-size:var(--text-sm);color:var(--muted)}
     .nav-links a:hover{color:var(--primary)}
+    .nav-toggle{display:none;border:1px solid rgba(53,88,184,.22);background:var(--surface);color:var(--primary);border-radius:999px;padding:.55rem .9rem;font:inherit;font-weight:600;cursor:pointer}
     .hero-wrap{padding:1.5rem 0 2.5rem}
-    .hero-media{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);min-height:560px;background:#ddd}
-    .hero-media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .hero-overlay{position:absolute;inset:0;background:linear-gradient(120deg, rgba(20,22,28,.18) 0%, rgba(20,22,28,.05) 32%, rgba(246,244,239,.94) 68%, rgba(246,244,239,.98) 100%)}
-    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
-    .hero-left{display:flex;align-items:flex-end;padding:2rem}
-    .hero-card{max-width:420px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:1rem 1.1rem;border-radius:20px;backdrop-filter: blur(10px);color:white}
-    .hero-right{display:flex;align-items:center;justify-content:flex-end;padding:2rem}
-    .intro-panel{max-width:530px;background:rgba(251,250,247,.93);padding:2rem;border-radius:28px;box-shadow:var(--shadow)}
+    .hero-media{position:relative;padding:0;background:transparent}
+    .hero-media > img{display:block;width:100%;height:auto;border-radius:30px;box-shadow:var(--shadow)}
+    .hero-overlay{display:none}
+    .hero-grid{display:block;margin-top:1rem}
+    .hero-left{display:block;padding:0}
+    .intro-panel{max-width:420px;background:rgba(251,250,247,.94);padding:1.05rem 1.15rem;border-radius:24px;box-shadow:var(--shadow)}
+    .intro-panel h1{font-size:clamp(1.7rem, 1.2rem + 1vw, 2.2rem);margin:.2rem 0 .4rem}
+    .intro-panel .button-row{margin-top:.75rem;flex-direction:column;align-items:stretch;gap:.45rem}
+    .intro-panel .btn{padding:.62rem .85rem;text-align:center}
     .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--primary);font-weight:700}
     h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:.98;margin:.5rem 0 1rem}
-    .lede{font-size:var(--text-lg);color:#3b3934;max-width:28ch}
+    .lede{font-size:1rem;line-height:1.4;color:#3b3934;max-width:38ch}
     .button-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
     .btn{padding:.9rem 1.15rem;border-radius:999px;font-weight:600;border:1px solid transparent;font-size:var(--text-sm)}
     .btn.primary{background:var(--primary);color:white}
     .btn.secondary{background:transparent;border-color:rgba(53,88,184,.22);color:var(--primary)}
     section{padding:clamp(3rem, 6vw, 6rem) 0}
+    main > section > .container{padding-right:330px}
+    html.floating-video-dismissed main > section > .container{padding-right:0}
     .section-head{max-width:720px;margin-bottom:2rem}
     h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;margin:.3rem 0 .8rem}
     .sub{color:var(--muted)}
@@ -55,32 +59,49 @@
     .card h3{margin:.4rem 0 .6rem;font-size:1.15rem}
     .split{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
     .feature{background:linear-gradient(180deg,var(--surface),#fff);padding:1.5rem;border-radius:24px;border:1px solid var(--line)}
-    .quote-band{background:linear-gradient(135deg,#405ebc 0%, #7287cd 100%);color:white;border-radius:28px;padding:2rem}
     .support-band{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:stretch}
     .support-card{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}
     .phone{font-family:var(--font-display);font-size:2rem;line-height:1;margin:.8rem 0;color:var(--primary)}
-    footer{padding:2rem 0 3rem;color:var(--muted)}
-    .floating-video{position:fixed;right:18px;bottom:18px;width:min(340px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.96);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
-    .floating-video .top{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
-    .floating-video h4{margin:0;font-size:1rem}
-    .floating-video p{margin:.2rem 0 0;color:var(--muted);font-size:.86rem}
-    .floating-video .body{aspect-ratio:16/9;background:linear-gradient(135deg,#dfe5f8,#f8f4ee);display:flex;align-items:center;justify-content:center;padding:1.25rem;text-align:center;color:#27396f;font-weight:600}
-    .floating-video .actions{display:flex;gap:.5rem;padding:.85rem 1rem;flex-wrap:wrap}
-    .mini{font-size:.8rem;padding:.6rem .8rem;border-radius:999px;background:var(--accent);color:#32488d}
-    @media (max-width: 980px){.hero-grid,.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-right{align-items:flex-end}.hero-left{min-height:220px}.hero-media{min-height:760px}.nav-links{display:none}}
-    @media (max-width: 640px){.intro-panel{padding:1.35rem}.hero-wrap{padding-top:.75rem}.floating-video{width:220px}.floating-video .body{aspect-ratio:auto;min-height:110px}}
+    .disclaimer{margin:.85rem 0 0;font-size:.68rem;line-height:1.4;color:var(--muted)}
+    .site-footer{background:var(--surface-2);padding:1.5rem 0 2.2rem;margin-top:1rem;border-top:1px solid var(--line)}
+    .site-footer .container{padding-right:330px}
+    .footer-accreditation{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;max-width:560px}
+    .accreditation-note{margin:0;font-size:.78rem;line-height:1.3;color:var(--muted)}
+    .site-footer img{width:min(560px,100%);height:auto;margin:0}
+    html.floating-video-dismissed .site-footer{padding-bottom:2rem}
+    html.floating-video-dismissed .site-footer .container{padding-right:0}
+    .floating-video{position:fixed;right:18px;bottom:18px;width:min(300px, calc(100vw - 2rem));z-index:50;background:rgba(255,255,255,.97);border:1px solid rgba(53,88,184,.15);box-shadow:0 16px 40px rgba(20,20,20,.18);border-radius:22px;overflow:hidden}
+    .floating-video.is-hidden{display:none}
+    .floating-video .top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding:.85rem .95rem .7rem}
+    .floating-video h4{margin:0;font-size:.98rem;font-family:var(--font-display);line-height:1.25}
+    .floating-video p{margin:.15rem 0 0;color:var(--muted);font-size:.8rem}
+    .fv-close{border:0;background:transparent;color:#8d8a84;font-size:.95rem;line-height:1;padding:.25rem .35rem;cursor:pointer;border-radius:999px}
+    .fv-close:hover{background:var(--surface-2);color:var(--text)}
+    .fv-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .floating-video .frame{position:relative;aspect-ratio:3/4;background:#12100e}
+    .floating-video .frame.is-square{aspect-ratio:1/1}
+    .floating-video .frame img,.floating-video .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .fv-play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.4) 100%)}
+    .fv-play:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+    .fv-play span{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .18s ease}
+    .fv-play:hover span{transform:scale(1.06)}
+    .fv-play svg{width:19px;height:19px;fill:var(--primary);margin-left:3px}
+    @media (max-width: 1100px){.support-band,.split,.audience-grid{grid-template-columns:1fr}.hero-media > img{border-radius:24px}.intro-panel{max-width:420px}.nav{flex-wrap:wrap}.nav-toggle{display:inline-flex}.nav-links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:.85rem;padding:.35rem 0 .7rem}.nav-links.is-open{display:flex}}
+    @media (max-width: 1100px){main > section > .container{padding-right:0}.card,.feature,.support-card{padding-right:20.5rem}html.floating-video-dismissed .card,html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.4rem}html.floating-video-dismissed .feature,html.floating-video-dismissed .support-card{padding-right:1.5rem}}
+    @media (max-width: 640px){.nav img{height:76px}.intro-panel{padding:.85rem .95rem .9rem}.intro-panel h1{font-size:1.55rem;margin:.15rem 0 .3rem}.lede{font-size:.95rem}.intro-panel .button-row{margin-top:.55rem;gap:.35rem}.hero-wrap{padding-top:.75rem;padding-bottom:16rem}.intro-panel .button-row .btn{max-width:100%;text-align:center;line-height:1.25;padding:.52rem .75rem}html.floating-video-dismissed .hero-wrap{padding-bottom:2.5rem}html.floating-video-dismissed .intro-panel .button-row .btn{max-width:100%;text-align:center}.floating-video{right:12px;bottom:12px;width:140px;border-radius:18px}.fv-play span{width:40px;height:40px}.floating-video .top{padding:.45rem .5rem .4rem}.floating-video h4{font-size:.82rem}.floating-video p{display:none}.site-footer{padding-bottom:18rem}.site-footer .container{padding-right:0}.card{padding-right:1.4rem}.feature,.support-card{padding-right:1.5rem}}
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="#top" aria-label="Serenity home"><img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/Logo-Blue.png" alt="Serenity Enterprises logo" width="180" height="86"></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#training">Training</a>
-        <a href="#organizations">Organizations</a>
-        <a href="#support">24-Hour Support</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+      <a href="/" aria-label="Serenity home"><img src="serenity-logo.png" alt="Serenity CPE Center for Experiential Learning" width="494" height="522"></a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="https://serenityenterprisescdc.com/about-us/">About Us</a>
+        <a href="https://serenityenterprisescdc.com/corporate-employee-resource1/">Corporations</a>
+        <a href="https://serenityenterprisescdc.com/never-alone-live-2/">Never Alone Live</a>
+        <a href="https://serenityenterprisescdc.com/contacts/">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -88,24 +109,18 @@
   <main id="top">
     <div class="container hero-wrap">
       <section class="hero-media" aria-label="Hero">
-        <img src="https://serenityenterprisescdc.com/wp-content/uploads/2017/05/h1-slide3.jpg" alt="Serenity hero team image" width="1600" height="900">
+        <img src="hero-shot.jpg" alt="Three colleagues smiling together around a laptop" width="2120" height="736">
         <div class="hero-overlay"></div>
         <div class="hero-grid">
           <div class="hero-left">
-            <div class="hero-card">
-              <strong>Inviting, modern, and mission-forward.</strong>
-              <div>Same familiar imagery, reintroduced with more warmth, clarity, and trust.</div>
-            </div>
-          </div>
-          <div class="hero-right">
             <div class="intro-panel">
-              <div class="eyebrow">Serenity Enterprises CDC</div>
+              <div class="eyebrow">Serenity CPE Center</div>
               <h1>The New Face of Chaplaincy</h1>
               <p class="lede">Training tomorrow’s chaplains. Supporting organizations under pressure. Providing 24-hour compassionate care when people need someone to listen.</p>
               <div class="button-row">
-                <a class="btn primary" href="#training">Apply for Chaplain Training</a>
-                <a class="btn secondary" href="#organizations">Support for Your Organization</a>
-                <a class="btn secondary" href="#support">Call 24-Hour Support</a>
+                <a class="btn primary" href="https://www.accpe.education/students">Apply for Chaplain Training</a>
+                <a class="btn secondary" href="https://secdc.transpac-systems.com/corporate-employee-resource/">Support for Your Organization</a>
+                <a class="btn secondary" href="https://serenityenterprisescdc.com/never-alone-live-2/">Call 24-Hour Support</a>
               </div>
             </div>
           </div>
@@ -116,25 +131,24 @@
     <section>
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Three clear paths</div>
-          <h2>A homepage organized around the people Serenity serves</h2>
-          <p class="sub">The current site already speaks to chaplain formation, workforce care, and round-the-clock support. This version simply makes each path easier to recognize and follow.</p>
+          <h2>Serenity Serves</h2>
         </div>
         <div class="audience-grid">
           <article class="card" id="training">
-            <div class="eyebrow">Path one</div>
-            <h3>Chaplain training candidates</h3>
-            <p>Prepare for meaningful chaplaincy through experiential learning, mentorship, approved placements, and curriculum designed for professional formation.</p>
+            <div class="eyebrow">Communities</div>
+            <h3>Professional Chaplain Candidates</h3>
+            <p>Prepare for professional chaplaincy through clinical training, mentorship, approved placements, and curriculum designed for reflective practitioners.</p>
           </article>
           <article class="card" id="organizations">
-            <div class="eyebrow">Path two</div>
+            <div class="eyebrow">Corporations</div>
             <h3>Organizations we serve</h3>
-            <p>Support your workforce with trained chaplains who offer compassionate listening, crisis response, inclusion-minded care, and support across corporate, healthcare, hospice, and first responder settings.</p>
+            <p>Support your workforce with trained chaplains who offer compassionate presence, crisis response, maximized performance capacity, and support across multiple settings.</p>
           </article>
           <article class="card" id="support">
-            <div class="eyebrow">Path three</div>
+            <div class="eyebrow">Acute Care Needs</div>
             <h3>24-Hour support</h3>
-            <p>Speak with someone who will listen with care and compassion, whether the burden is personal, relational, workplace-related, or urgent.</p>
+            <p>Speak with someone who will listen with care and compassion, whether the burden is personal or interpersonal, with confidence of privacy.</p>
+            <p class="disclaimer">Disclaimer: Conversations are private, except where the law requires a report. Chaplains and support staff are mandatory reporters and must report suspected abuse or neglect, and an imminent risk of serious harm.</p>
           </article>
         </div>
       </div>
@@ -155,14 +169,6 @@
       </div>
     </section>
 
-    <section>
-      <div class="container quote-band">
-        <div class="eyebrow" style="color:#e5e9ff">Floating video idea</div>
-        <h2 style="margin-top:.4rem">“Can I ask you a question? What is a chaplain?”</h2>
-        <p>This redesigned homepage reserves a clear spot for your future floating video so visitors encounter the question right away, then hear a fuller and more human explanation of what professional chaplains really do.</p>
-      </div>
-    </section>
-
     <section id="contact">
       <div class="container support-band">
         <div class="support-card">
@@ -171,32 +177,103 @@
           <p>Serenity’s current site emphasizes CPE formation, faculty mentorship, online learning, workplace support, and around-the-clock listening care. This refreshed presentation keeps those strengths while making the homepage feel more inviting and easier to act on.</p>
         </div>
         <div class="support-card">
-          <div class="eyebrow">24-Hour helpline</div>
-          <div class="phone">(800) 501-4250</div>
-          <p>Live support and connection 24/7 for workplace, relationship, and personal concerns.</p>
+          <div class="eyebrow">For more information</div>
+          <div class="phone"><a href="tel:+18003130811">800-313-0811</a></div>
+          <p>For more information call 800-313-0811.</p>
           <div class="button-row">
-            <a class="btn primary" href="tel:+18005014250">Call now</a>
-            <a class="btn secondary" href="tel:+16303267466">Main office</a>
+            <a class="btn primary" href="tel:+18003130811">Call 800-313-0811</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <aside class="floating-video" aria-label="Floating video placeholder">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-accreditation">
+        <p class="accreditation-note">Clinical Pastoral Education accredited by:</p>
+        <img src="accpe-logo.png" alt="ACCPE, Accrediting Commission for Chaplain and Pastoral Education" width="2253" height="966">
+      </div>
+    </div>
+  </footer>
+
+  <aside class="floating-video" id="fvCard" aria-label="A short invitation to our chaplain training">
     <div class="top">
       <div>
-        <h4>What is a chaplain?</h4>
-        <p>Floating video placeholder</p>
+        <h4>What Chaplains Do</h4>
+        <p>Hear it in her own words</p>
       </div>
-      <div style="color:#8d8a84;font-size:.9rem">Muted autoplay</div>
+      <button class="fv-close" id="fvClose" type="button" aria-label="Close video">&#10005;</button>
     </div>
-    <div class="body">Drop your final MP4 or embed here when the video is ready.</div>
-    <div class="actions">
-      <span class="mini">Bottom-right corner</span>
-      <span class="mini">Starts on page load</span>
-      <span class="mini">Sound on click</span>
+    <div class="frame" id="fvFrame">
+      <img id="fvPoster" src="./assets/chaplain-invitation-poster.jpg"
+           alt="Chaplain speaking in a hospital corridor">
+      <video id="fvVideo" playsinline preload="none" controls controlslist="nodownload"
+             disablepictureinpicture style="display:none"
+             poster="./assets/chaplain-invitation-poster.jpg">
+        Your browser does not support video.
+      </video>
+      <button class="fv-play" id="fvPlay" type="button" aria-label="Play the video, with sound">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
     </div>
   </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.getElementById("primary-navigation");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = !nav.classList.contains("is-open");
+          nav.classList.toggle("is-open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+    (function () {
+      var card = document.getElementById("fvCard"),
+          frame = document.getElementById("fvFrame"),
+          video = document.getElementById("fvVideo"),
+          poster = document.getElementById("fvPoster"),
+          play = document.getElementById("fvPlay"),
+          close = document.getElementById("fvClose");
+      if (!card || !frame || !video || !poster || !play || !close) return;
+
+      try {
+        if (localStorage.getItem("fvDismissed") === "1") {
+          card.classList.add("is-hidden");
+          document.documentElement.classList.add("floating-video-dismissed");
+        }
+      } catch (e) {}
+
+      function wide() { return window.innerWidth >= 1024; }
+
+      function shape() {
+        if (!video.src) frame.classList.toggle("is-square", wide());
+      }
+      shape();
+      window.addEventListener("resize", shape);
+
+      play.addEventListener("click", function () {
+        if (!video.src) {
+          video.src = wide()
+            ? "./assets/chaplain-invitation-square.mp4"
+            : "./assets/chaplain-invitation.mp4";
+        }
+        poster.style.display = "none";
+        play.style.display = "none";
+        video.style.display = "block";
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+
+      close.addEventListener("click", function () {
+        card.classList.add("is-hidden");
+        document.documentElement.classList.add("floating-video-dismissed");
+        try { localStorage.setItem("fvDismissed", "1"); } catch (e) {}
+        video.pause();
+      });
+    })();
+  </script>
 </body>
 </html>
